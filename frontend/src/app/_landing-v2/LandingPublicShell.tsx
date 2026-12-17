@@ -74,7 +74,11 @@ export function LandingPublicShell({
             <a href="#service-status">{copy.navigation.statusLink}</a>
           )}
         </nav>
-        <p>{copy.copyright}</p>
+        <p className={styles.footerCopyright}>{copy.copyright}</p>
+        <p className={styles.footerCredit}>
+          {copy.builtBy}{" "}
+          <a href="https://upperslate.com/" rel="nofollow">Upperslate</a>
+        </p>
       </footer>
     </div>
   );

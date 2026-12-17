@@ -89,6 +89,7 @@ export interface LandingCopy {
   readonly finalSecondary: string;
   readonly footerStatement: string;
   readonly copyright: string;
+  readonly builtBy: string;
 }
 
 export const LANDING_COPY: Readonly<Record<SupportedLanguage, LandingCopy>> = Object.freeze({
@@ -189,6 +190,7 @@ export const LANDING_COPY: Readonly<Record<SupportedLanguage, LandingCopy>> = Ob
     finalSecondary: "Sign in",
     footerStatement: "Food intelligence with confidence, provenance, and unknowns kept visible.",
     copyright: "TryVit · Evidence-led food decisions",
+    builtBy: "Built by",
   },
   pl: {
     metadata: {
@@ -287,6 +289,7 @@ export const LANDING_COPY: Readonly<Record<SupportedLanguage, LandingCopy>> = Ob
     finalSecondary: "Zaloguj się",
     footerStatement: "Dane o żywności z widoczną wiarygodnością, źródłem i brakami.",
     copyright: "TryVit · Decyzje oparte na danych",
+    builtBy: "Stworzone przez",
   },
   de: {
     metadata: {
@@ -386,6 +389,7 @@ export const LANDING_COPY: Readonly<Record<SupportedLanguage, LandingCopy>> = Ob
     footerStatement:
       "Lebensmittelinformation mit sichtbarer Datenverlässlichkeit, Herkunft und offenen Fragen.",
     copyright: "TryVit · Evidenzbasierte Lebensmittelentscheidungen",
+    builtBy: "Entwickelt von",
   },
 });
 
