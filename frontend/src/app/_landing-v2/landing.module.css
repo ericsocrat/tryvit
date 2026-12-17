@@ -846,10 +846,25 @@
   padding-inline: 0.6rem;
 }
 
-.footer > p:last-child {
+.footer > .footerCopyright {
   grid-column: 1 / -1;
   padding-top: 0.75rem;
   border-top: 1px solid var(--landing-rule-soft);
+}
+
+.footer > .footerCredit {
+  grid-column: 1 / -1;
+  margin-top: -0.6rem;
+  font-size: 0.72rem;
+}
+
+.footerCredit a {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.footerCredit a:hover {
+  color: var(--landing-ink);
 }
 
 @media (max-width: 1050px) {

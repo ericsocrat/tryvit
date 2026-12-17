@@ -64,6 +64,23 @@ describe("production landing composition", () => {
     );
   });
 
+  it.each([
+    ["en" as const, "Built by Upperslate"],
+    ["pl" as const, "Stworzone przez Upperslate"],
+    ["de" as const, "Entwickelt von Upperslate"],
+  ])("ends the %s footer with a plain nofollow Upperslate credit", (language, text) => {
+    render(<HomePageContent language={language} />);
+    const footer = screen.getByRole("contentinfo");
+    const credit = within(footer).getByRole("link", { name: "Upperslate", exact: true });
+    expect(credit).toHaveTextContent(/^Upperslate$/u);
+    expect(credit.getAttribute("href")).toBe("https://upperslate.com/");
+    expect(credit.getAttribute("rel")).toBe("nofollow");
+    expect(credit).not.toHaveAttribute("target");
+    expect(credit.querySelector("img, svg, script")).toBeNull();
+    expect(footer.lastElementChild).toBe(credit.parentElement);
+    expect(credit.parentElement).toHaveTextContent(text);
+  });
+
   it("renders localized live WebSite structured data", () => {
     const { container } = render(<HomePageContent language="pl" />);
     const structuredData = JSON.parse(
