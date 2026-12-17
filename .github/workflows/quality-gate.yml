@@ -89,12 +89,23 @@ jobs:
         run: npm ci
 
       # ── Playwright browsers (cached) ─────────────────────────────────────
+      # Playwright stores a different browser build per OS release (for
+      # example webkit-ubuntu-24.04 vs webkit-ubuntu-26.04) under the same
+      # cache path, so the key must name the release. Without it, a cache
+      # saved before ubuntu-latest moved to a newer image is restored onto
+      # that image and WebKit cannot load its libraries.
+      - name: Resolve runner OS release for browser cache
+        id: runner-image
+        run: |
+          . /etc/os-release
+          echo "os=${ID}-${VERSION_ID}" >> "$GITHUB_OUTPUT"
+
       - name: Cache Playwright browsers
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         id: playwright-cache
         with:
           path: ~/.cache/ms-playwright
-          key: playwright-all-engines-${{ hashFiles('frontend/package-lock.json') }}
+          key: playwright-all-engines-${{ steps.runner-image.outputs.os }}-${{ hashFiles('frontend/package-lock.json') }}
 
       - name: Install Playwright browsers
         if: steps.playwright-cache.outputs.cache-hit != 'true'
