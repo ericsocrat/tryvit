@@ -109,7 +109,7 @@ jobs:
         timeout-minutes: 8
 
       - name: Install pinned Supabase CLI
-        uses: supabase/setup-cli@46f7f98c7f948ad727d22c1e67fab04c223a0520 # v1
+        uses: supabase/setup-cli@689adcfb80d947100a1eab127289b97d1fb07b13 # v1
         with:
           # Match the already-green scheduled Quality Gate instead of letting
           # Nightly silently move to an unreviewed local-runtime contract.
