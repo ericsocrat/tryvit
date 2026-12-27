@@ -275,6 +275,43 @@ This is a dated dependency addendum, not a rerun or replacement of the
   Chromium through `CHROME_PATH` rather than Puppeteer's archive-extraction
   path. This remains a bounded reachability disposition, not remediation.
 
+### 2026-12-27 dependency follow-up
+
+This is a dated dependency addendum, not a rerun or replacement of the
+2026-02-23 RLS, function-security, header, or secret findings above. It records
+the state of the lockfiles after this update, not of any deployment.
+
+- Frontend runtime: `next` and `eslint-config-next` `16.5.2` (same exact pin),
+  `@sentry/nextjs` `10.75.2`, `@serwist/next` `9.5.15`, `zod` `4.6.7`, `sharp`
+  `0.35.6`, `fast-uri` `3.1.9`, `source-map-js` `1.2.2`, and `brace-expansion`
+  `5.0.12`.
+- Development tooling: `vite` `8.1.7`, `vitest` `4.1.12`, `undici` `7.30.1`,
+  `proxy-addr` `2.0.8`, `compression` `1.8.2`, `cross-spawn` `7.1.1`, `ws`
+  `8.23.0` and `7.5.14`, `qs` `6.16.2`, `basic-ftp` `6.2.4`, and
+  `brace-expansion` `1.1.21`.
+- Python pipeline: `certifi` `2026.10.19`, `urllib3` `2.8.1`, and `soupsieve`
+  `4.0.1`, with floors in `requirements.in`. `soupsieve` is a major update; it
+  evaluates the CSS selectors in `pipeline/scrapers/`.
+- `eslint-config-next` `16.5.x` declares a TypeScript peer range below `6.1`.
+  This repository already lints through the TypeScript 6 API shim while compiling
+  with TypeScript 7, so a scoped override points that peer at the project version.
+- `frontend/tests/dependency-security-floors.test.ts` checks every installed copy
+  of these npm packages against its patched release and fails on an unreviewed
+  major line. It also checks that optional WASM lockfile entries are retained.
+
+`npm audit --omit=dev` reports no critical or high findings. It reports four
+moderate graph nodes from one `glob` advisory, reached at build time through
+`@sentry/nextjs -> @sentry/bundler-plugin-core -> glob@13`; the patched line is a
+new `glob` major that Sentry 10 does not accept (checked through `10.78.2`).
+`pip-audit` reports no known vulnerabilities for `requirements-test.txt`.
+
+The full tree, including development tooling, still reports:
+
+- `extract-zip@2.0.1` (`GHSA-jmr9-qjv8-65gv`, `GHSA-7pqw-9j4j-h8q3`): still no
+  patched release. The disposition above is unchanged and the alerts stay open.
+- `domutils@3` and `css-what@7`, reached only through the manual `svgo` tool:
+  patched releases are new majors that `svgo@4.1.0` does not accept.
+
 ### Automated Monitoring
 
 | Check                       | Status | Configuration                                            |

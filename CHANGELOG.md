@@ -98,6 +98,10 @@ Adheres to [Semantic Versioning](https://semver.org/).
 
 ### Security
 
+- Update frontend and Python dependencies to patched releases, including Next.js
+  `16.5.2`, Sentry `10.75.2`, `urllib3` `2.8.1`, and `soupsieve` `4.0.1`; add
+  lockfile floor tests and record the remaining build-time and development-only
+  findings in `docs/SECURITY_AUDIT.md`.
 - Make the shared Turnstile widget load explicitly and fail closed when the Cloudflare
   script or widget cannot initialize, with localized status announcements and an
   in-place retry that never logs, renders, or persists the challenge token.

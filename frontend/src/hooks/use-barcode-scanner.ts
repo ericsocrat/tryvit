@@ -12,7 +12,7 @@ import {
 import { showToast } from "@/lib/toast";
 import type { AnalyticsEventName } from "@/lib/types";
 import { isValidEan } from "@/lib/validation";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 
 // ─── Types ──────────────────────────────────────────────────────────────────
 
@@ -144,20 +144,24 @@ export function useBarcodeScanner({
   const [cameraError, setCameraError] = useState<CameraErrorKind | null>(null);
   const [torchOn, setTorchOn] = useState(false);
   const [feedActive, setFeedActive] = useState(false);
+  const [streamReadyTime, setStreamReadyTime] = useState(0);
 
   const videoRef = useRef<HTMLVideoElement>(null);
   const readerRef = useRef<BarcodeReader | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
   const isMountedRef = useRef(true);
   const initStartTimeRef = useRef(0);
-  const streamReadyTimeRef = useRef(0);
   const streamReadyFiredRef = useRef(false);
   const startIdRef = useRef(0);
   const onBarcodeDetectedRef = useRef(onBarcodeDetected);
-  onBarcodeDetectedRef.current = onBarcodeDetected;
-
   const trackRef = useRef(track);
-  trackRef.current = track;
+
+  // Layout effect: the refs are current before any passive effect (such as the
+  // auto-start below) or camera callback can read them.
+  useLayoutEffect(() => {
+    onBarcodeDetectedRef.current = onBarcodeDetected;
+    trackRef.current = track;
+  }, [onBarcodeDetected, track]);
 
   // ─── Lifecycle ──────────────────────────────────────────────────────────
 
@@ -235,7 +239,7 @@ export function useBarcodeScanner({
         // Fire stream-ready telemetry exactly once per scanner start
         if (!streamReadyFiredRef.current) {
           streamReadyFiredRef.current = true;
-          streamReadyTimeRef.current = Date.now();
+          setStreamReadyTime(Date.now());
           if (videoEl.srcObject instanceof MediaStream) {
             streamRef.current = videoEl.srcObject;
             const videoTrack = streamRef.current.getVideoTracks()[0];
@@ -395,6 +399,6 @@ export function useBarcodeScanner({
     stopScanner,
     toggleTorch,
     clearError,
-    streamReadyTime: streamReadyTimeRef.current,
+    streamReadyTime,
   };
 }

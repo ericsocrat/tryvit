@@ -94,7 +94,7 @@ export function Menu({
   const focusOnOpenRef = useRef<"first" | "last">("first");
   const typeaheadRef = useRef("");
   const typeaheadTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const overlayId = useRef(Symbol("v2-menu")).current;
+  const [overlayId] = useState(() => Symbol("v2-menu"));
   const menuId = useId();
   const triggerId = useId();
   const interactiveEntries = useMemo(() => entries.filter(isInteractiveEntry), [entries]);

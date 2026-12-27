@@ -185,7 +185,7 @@ function ModalOverlayInner({
   const titleRef = useRef<HTMLHeadingElement>(null);
   const backdropPointerRef = useRef<number | null>(null);
   const unmountingRef = useRef(false);
-  const overlayId = useRef(Symbol("v2-modal-overlay")).current;
+  const [overlayId] = useState(() => Symbol("v2-modal-overlay"));
   const titleId = useId();
   const descriptionId = useId();
 

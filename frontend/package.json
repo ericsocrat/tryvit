@@ -63,8 +63,8 @@
     "@hookform/resolvers": "^5.9.1",
     "@marsidev/react-turnstile": "^1.6.1",
     "@radix-ui/react-tooltip": "^1.2.16",
-    "@sentry/nextjs": "^10.74.0",
-    "@serwist/next": "^9.5.12",
+    "@sentry/nextjs": "^10.75.2",
+    "@serwist/next": "^9.5.15",
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.117.1",
     "@tanstack/react-query": "^5.103.2",
@@ -74,30 +74,39 @@
     "@zxing/browser": "^0.2.1",
     "@zxing/library": "^0.23.0",
     "lucide-react": "^1.48.0",
-    "next": "16.3.6",
+    "next": "16.5.2",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
     "react-hook-form": "^7.88.0",
     "sonner": "^1.7.4",
     "tesseract.js": "^5.1.1",
     "web-vitals": "^6.2.2",
-    "zod": "^4.6.5",
+    "zod": "^4.6.6",
     "zustand": "^5.0.15"
   },
   "overrides": {
     "@serwist/next": {
-      "browserslist": "4.28.7"
+      "semver": "7.8.6"
     },
-    "minimatch": ">=10.2.4",
+    "minimatch": "^11.0.10",
     "nanoid": "3.3.18",
-    "basic-ftp": "5.3.1",
+    "basic-ftp": "6.2.4",
     "uuid": "11.1.1",
     "@eslint/eslintrc": {
       "minimatch": "^3.1.5"
     },
+    "@tailwindcss/typography": {
+      "postcss-selector-parser": "6.1.6"
+    },
+    "chromium-bidi": {
+      "zod": "$zod"
+    },
     "serialize-javascript": ">=7.0.3",
     "tmp": ">=0.2.4",
-    "sharp": "$sharp"
+    "sharp": "$sharp",
+    "eslint-config-next": {
+      "typescript": "$typescript"
+    }
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.13.0",
@@ -116,19 +125,19 @@
     "@types/ws": "^8.18.1",
     "@typescript/typescript6": "^6.0.2",
     "@vitejs/plugin-react": "^6.1.1",
-    "@vitest/coverage-v8": "^4.1.11",
+    "@vitest/coverage-v8": "^4.1.12",
     "axe-core": "^4.13.0",
     "eslint": "^9.39.5",
-    "eslint-config-next": "16.3.6",
+    "eslint-config-next": "16.5.2",
     "fake-indexeddb": "^6.2.5",
     "jsdom": "^29.1.1",
     "postcss": "^8.5.28",
-    "sharp": "^0.35.4",
+    "sharp": "^0.35.6",
     "svgo": "^4.1.0",
     "tailwindcss": "^4.2.1",
     "typescript": "^7.0.2",
-    "vitest": "^4.0.18",
+    "vitest": "^4.1.12",
     "vitest-axe": "^0.1.0",
-    "ws": "^8.21.3"
+    "ws": "^8.23.0"
   }
 }
