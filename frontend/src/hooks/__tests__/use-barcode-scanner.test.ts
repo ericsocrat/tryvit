@@ -301,11 +301,56 @@ describe("useBarcodeScanner", () => {
         expect.any(Function),
       );
     });
+
+    it("exposes the stream-ready time once the feed is playing", async () => {
+      mockListDevices.mockResolvedValue([makeDevice("cam1")]);
+      vi.setSystemTime(1_700_000_000_000);
+      const { result } = renderHook(() => useBarcodeScanner(makeOptions()));
+      const video = document.createElement("video");
+      Object.defineProperty(video, "readyState", { value: 4 });
+      Object.defineProperty(video, "videoWidth", { value: 640 });
+      result.current.videoRef.current = video;
+
+      await act(async () => {
+        await result.current.startScanner();
+      });
+      expect(result.current.streamReadyTime).toBe(0);
+
+      act(() => {
+        video.dispatchEvent(new Event("playing"));
+      });
+      expect(result.current.feedActive).toBe(true);
+      expect(result.current.streamReadyTime).toBe(1_700_000_000_000);
+    });
   });
 
   // ─── Barcode detection ────────────────────────────────────────────────
 
   describe("barcode detection", () => {
+    it("calls the latest onBarcodeDetected after a rerender", async () => {
+      mockListDevices.mockResolvedValue([makeDevice("cam1")]);
+      const first = vi.fn();
+      const latest = vi.fn();
+      const { result, rerender } = renderHook(
+        ({ onBarcodeDetected }) => useBarcodeScanner(makeOptions({ onBarcodeDetected })),
+        { initialProps: { onBarcodeDetected: first } },
+      );
+
+      await act(async () => {
+        await result.current.startScanner();
+      });
+      rerender({ onBarcodeDetected: latest });
+
+      const onDecode = mockDecodeFromDevice.mock.calls[0]![2] as (
+        result: { getText: () => string } | null,
+        error: unknown,
+      ) => void;
+      act(() => onDecode({ getText: () => "5901234123457" }, null));
+
+      expect(first).not.toHaveBeenCalled();
+      expect(latest).toHaveBeenCalledWith("5901234123457");
+    });
+
     it("calls onBarcodeDetected for valid EAN", async () => {
       mockListDevices.mockResolvedValue([makeDevice("cam1")]);
       mockIsValidEan.mockReturnValue(true);

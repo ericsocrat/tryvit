@@ -272,7 +272,7 @@ export function Combobox({
   const forceViewportRevision = useReducer((revision: number) => revision + 1, 0)[1];
   const popupRef = useRef<HTMLDivElement>(null);
   const optionRefs = useRef(new Map<string, HTMLDivElement>());
-  const overlayId = useRef(Symbol("v2-combobox")).current;
+  const [overlayId] = useState(() => Symbol("v2-combobox"));
 
   const optionId = useCallback(
     (optionValue: string) => `${inputId}-option-${optionIndexes.get(optionValue) ?? 0}`,
