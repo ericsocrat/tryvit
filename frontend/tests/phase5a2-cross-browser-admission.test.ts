@@ -145,4 +145,13 @@ describe("Phase 5A.2 cross-browser admission contract", () => {
     expect(qualityGate).toContain("key: playwright-all-engines-");
     expect(nightly).toContain("key: pw-all-engines-");
   });
+
+  it("keys the quality gate browser cache by OS release so stale engine builds are not restored", () => {
+    // Playwright caches a separate WebKit build per OS release under one path;
+    // an OS-agnostic key restored Ubuntu 24.04 WebKit onto Ubuntu 26.04 runners.
+    expect(qualityGate).toContain('echo "os=${ID}-${VERSION_ID}" >> "$GITHUB_OUTPUT"');
+    expect(qualityGate).toContain(
+      "key: playwright-all-engines-${{ steps.runner-image.outputs.os }}-${{ hashFiles('frontend/package-lock.json') }}",
+    );
+  });
 });
