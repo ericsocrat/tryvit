@@ -429,7 +429,7 @@ jobs:
       - name: Setup pinned Supabase CLI
         id: local_supabase_cli
         if: ${{ steps.baseline_state.outputs.exists == 'true' }}
-        uses: supabase/setup-cli@46f7f98c7f948ad727d22c1e67fab04c223a0520 # v1
+        uses: supabase/setup-cli@689adcfb80d947100a1eab127289b97d1fb07b13 # v1
         with:
           version: 2.111.0
 
@@ -649,7 +649,7 @@ jobs:
       - name: Setup pinned Supabase CLI
         id: local_supabase_cli
         if: ${{ steps.baseline_state.outputs.generate == 'true' }}
-        uses: supabase/setup-cli@46f7f98c7f948ad727d22c1e67fab04c223a0520 # v1
+        uses: supabase/setup-cli@689adcfb80d947100a1eab127289b97d1fb07b13 # v1
         with:
           version: 2.111.0
 
