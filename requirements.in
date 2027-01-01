@@ -9,7 +9,7 @@ requests>=2.34.2,<3
 tqdm>=4.70.0,<5
 
 # Security floors for transitive dependencies of requests and beautifulsoup4
-certifi>=2026.10.19
+certifi>=2026.11.20
 soupsieve>=4.0.1,<5
 urllib3>=2.8.1,<3
 
